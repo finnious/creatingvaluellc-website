@@ -1,0 +1,25 @@
+{
+  "name": "Drawer Count",
+  "short_name": "Drawer Count",
+  "description": "Count a cash drawer at the start and end of a shift.",
+  "start_url": "/tools/drawer-count/",
+  "scope": "/tools/drawer-count/",
+  "display": "standalone",
+  "background_color": "#EFECE4",
+  "theme_color": "#EFECE4",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/tools/drawer-count/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/tools/drawer-count/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

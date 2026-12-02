@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Drawer Count</title>
+  <meta name="description" content="Simple, phone-first cash drawer counter for start and end of shift." />
+  <meta name="theme-color" content="#EFECE4" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Drawer Count" />
+  <link rel="manifest" href="/tools/drawer-count/manifest.json" />
+  <link rel="icon" type="image/png" href="/tools/drawer-count/icons/favicon.png" />
+  <link rel="apple-touch-icon" href="/tools/drawer-count/icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/tools/drawer-count/styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="header">
+      <div class="brand">
+        <h1>Drawer Count</h1>
+        <div class="tag">Cash drawer · start &amp; end of shift</div>
+      </div>
+      <button class="icon-btn" id="historyBtn" type="button" aria-label="Count history">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"></circle>
+          <path d="M12 7v5l3 2"></path>
+        </svg>
+      </button>
+    </header>
+
+    <div class="tabs" role="tablist" aria-label="Shift">
+      <button type="button" role="tab" id="tab-start" aria-selected="true" data-shift="start">Start of Shift</button>
+      <button type="button" role="tab" id="tab-end" aria-selected="false" data-shift="end">End of Shift</button>
+    </div>
+
+    <div class="meta">
+      <div class="field">
+        <label for="bankField">Starting bank</label>
+        <input id="bankField" class="bank" type="text" inputmode="decimal" enterkeyhint="done" aria-label="Target starting bank" />
+      </div>
+    </div>
+
+    <section class="section" id="billsSection">
+      <div class="section-head">
+        <h2>Bills</h2>
+        <div class="sec-total" data-sec="bills">$0.00</div>
+      </div>
+      <div class="rows" id="billsRows"></div>
+    </section>
+
+    <section class="section" id="coinsSection">
+      <div class="section-head">
+        <h2>Coins</h2>
+        <div class="sec-total" data-sec="coins">$0.00</div>
+      </div>
+      <div class="rows" id="coinsRows"></div>
+    </section>
+
+    <section class="section" id="rollsSection">
+      <div class="section-head">
+        <h2>Rolled coins</h2>
+        <div class="sec-total" data-sec="rolls">$0.00</div>
+      </div>
+      <div class="rows" id="rollsRows" hidden></div>
+      <button class="more-btn" id="rollsToggle" type="button">Show rolled coins</button>
+    </section>
+
+    <button class="more-btn" id="rareToggle" type="button">Show $2, 50¢, $1 coin</button>
+    <button class="clear-btn" id="clearBtn" type="button">Clear this count</button>
+  </div>
+
+  <div class="dock" id="dock">
+    <div class="dock-total">
+      <div class="lbl">Total</div>
+      <div class="amt" id="grandTotal">$0.00</div>
+    </div>
+    <div class="dock-meta">
+      <div id="dockStatus" class="status even">Even with $200.00 bank</div>
+      <div id="dockExtra"></div>
+    </div>
+    <button class="done-btn" id="doneBtn" type="button">Done</button>
+  </div>
+
+  <div class="panel" id="summaryPanel" role="dialog" aria-labelledby="summaryTitle">
+    <div class="panel-inner">
+      <div class="panel-bar">
+        <h2 id="summaryTitle">Count summary</h2>
+        <button class="icon-btn" id="summaryClose" type="button" aria-label="Close summary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="panel-scroll" id="summaryBody"></div>
+      <div class="actions">
+        <button type="button" id="copyBtn">Copy</button>
+        <button type="button" id="shareBtn">Share</button>
+        <button type="button" class="primary" id="summaryDone">Back to count</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" id="historyPanel" role="dialog" aria-labelledby="historyTitle">
+    <div class="panel-inner">
+      <div class="panel-bar">
+        <h2 id="historyTitle">Recent counts</h2>
+        <button class="icon-btn" id="historyClose" type="button" aria-label="Close history">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="panel-scroll" id="historyList"></div>
+    </div>
+  </div>
+
+  <div class="modal-back" id="confirmBack">
+    <div class="modal" role="dialog" aria-labelledby="confirmTitle" aria-modal="true">
+      <h3 id="confirmTitle">Clear this count?</h3>
+      <p id="confirmBody">This clears the bills, coins, and rolls on the current shift tab. The other tab and the starting bank are left alone.</p>
+      <div class="modal-actions">
+        <button type="button" id="confirmCancel">Cancel</button>
+        <button type="button" class="danger" id="confirmOk">Clear</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script type="module" src="/tools/drawer-count/app.js"></script>
+</body>
+</html>
