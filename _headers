@@ -1,2 +1,9 @@
 /briefs/*
   X-Robots-Tag: noindex, nofollow, noarchive, nosnippet, noimageindex
+
+/tools/*
+  X-Content-Type-Options: nosniff
+
+/tools/drawer-count/sw.js
+  Cache-Control: no-cache
+  X-Content-Type-Options: nosniff

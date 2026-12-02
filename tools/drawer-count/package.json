@@ -1,0 +1,11 @@
+{
+  "name": "drawer-count",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Mobile-first cash drawer counter for start and end of shift.",
+  "scripts": {
+    "test": "node test/math.test.js",
+    "start": "python3 -m http.server 4173 --bind 127.0.0.1 --directory ../.."
+  }
+}
